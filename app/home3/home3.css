@@ -1698,6 +1698,65 @@ textarea {
 .closure-close:hover {
   background: var(--blush);
 }
+.closure-popup-festive {
+  padding-bottom: 28px;
+  text-align: center;
+}
+.closure-popup-festive h2 {
+  font: 400 48px/1.08 var(--display);
+  letter-spacing: -0.02em;
+}
+.closure-popup-festive > p {
+  margin-inline: auto;
+  white-space: pre-line;
+}
+.closure-festive-period {
+  margin-top: 26px;
+  padding: 22px 18px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--blush) 40%, var(--cream));
+  font: 400 15px/1.6 var(--body);
+}
+.closure-festive-dates {
+  display: block;
+  margin-top: 6px;
+  color: var(--burgundy);
+  font: 500 22px/1.4 var(--body);
+  letter-spacing: -0.02em;
+}
+.closure-festive-return {
+  max-width: 33ch;
+  margin: 16px auto 0;
+  font: 400 14px/1.6 var(--body);
+}
+.closure-continue {
+  min-height: 44px;
+  margin-top: var(--space-3);
+  padding-inline: 18px;
+  border-color: var(--burgundy);
+  color: var(--burgundy);
+  background: transparent;
+  font-size: 13px;
+}
+.closure-continue:hover {
+  background: var(--blush);
+}
+@media (max-width: 440px) {
+  .closure-popup-festive {
+    width: calc(100vw - 32px);
+    padding: 52px 24px 24px;
+    border-radius: 16px;
+  }
+  .closure-popup-festive h2 {
+    font-size: 43px;
+  }
+  .closure-festive-period {
+    padding: 20px 12px;
+  }
+  .closure-festive-dates {
+    font-size: 20px;
+  }
+}
 .closure-backdrop:is([data-starting-style], [data-ending-style]),
 .closure-popup:is([data-starting-style], [data-ending-style]) {
   opacity: 0;

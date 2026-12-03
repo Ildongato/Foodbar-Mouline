@@ -93,8 +93,36 @@ assert.equal(calendar.getTemporaryOpeningHours(new Date('2027-11-13T12:00:00Z'))
 for (const date of ['2025-11-10', '2027-11-12', '2026-05-15', '2027-05-07', '2026-01-02', '2029-12-31'])
   assert(calendar.closureReasons(date).includes('Brugdag'), date);
 // No added day for Monday, Wednesday, Friday, Saturday or Sunday holidays.
-for (const date of ['2024-11-08', '2024-11-12', '2025-11-12', '2026-12-24', '2026-12-28', '2026-08-14', '2026-08-17', '2026-10-30', '2026-11-02'])
+for (const date of ['2024-11-08', '2024-11-12', '2025-11-12', '2026-12-24', '2026-08-14', '2026-08-17', '2026-10-30', '2026-11-02'])
   assert.deepEqual(calendar.closureReasons(date), [], date);
+assert.deepEqual(calendar.closureReasons('2026-12-28'), ['Kerstvakantie']);
+// The festive notice runs ahead of the actual closure and expires at Brussels midnight.
+assert.equal(calendar.getClosureNotice(new Date('2026-12-02T22:59:59Z')), null);
+for (const instant of [
+  '2026-12-02T23:00:00Z',
+  '2026-12-03T10:00:00Z',
+  '2026-12-24T22:59:59Z',
+  '2026-12-24T23:00:00Z',
+  '2026-12-31T23:00:00Z',
+  '2027-01-03T22:59:59Z',
+]) {
+  const notice = calendar.getClosureNotice(new Date(instant));
+  assert.equal(notice.title, 'Fijne feestdagen!', instant);
+  assert.equal(notice.message, 'En een gelukkig nieuwjaar,\nvan het hele Mouline-team.');
+  assert.deepEqual(notice.festive, { from: '25 december', through: '3 januari' });
+}
+for (const instant of ['2027-01-03T23:00:00Z', '2027-01-04T08:00:00Z', '2027-12-03T10:00:00Z'])
+  assert.equal(calendar.getClosureNotice(new Date(instant)), null, instant);
+for (const instant of ['2026-12-03T10:00:00Z', '2026-12-24T22:59:59Z', '2027-01-03T23:00:00Z'])
+  assert.equal(calendar.getTemporaryOpeningHours(new Date(instant)), null, instant);
+for (const date of ['2026-12-25', '2026-12-26', '2026-12-27', '2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02', '2027-01-03']) {
+  assert(calendar.closureReasons(date).includes('Kerstvakantie'), date);
+  assert.equal(calendar.getTemporaryOpeningHours(new Date(`${date}T12:00:00Z`)).opens, null, date);
+}
+assert.equal(calendar.getTemporaryOpeningHours(new Date('2026-12-24T23:00:00Z')).opens, null);
+assert.equal(calendar.getTemporaryOpeningHours(new Date('2027-01-03T22:59:59Z')).opens, null);
+assert.deepEqual(calendar.closureReasons('2027-01-04'), []);
+assert(!calendar.closureReasons('2027-12-28').includes('Kerstvakantie'));
 const tuesdayBridge = calendar.getClosureNotice(new Date('2025-11-10T12:00:00Z'));
 assert.match(tuesdayBridge.detail, /10 november 2025 t.e.m. 11 november 2025/);
 const newYearBridge = calendar.getClosureNotice(new Date('2029-12-31T12:00:00Z'));

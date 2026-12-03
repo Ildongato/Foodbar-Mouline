@@ -452,7 +452,7 @@ export default function MoulineHome3() {
                 <h2 id="about-title">Over Mouline</h2>
                 <p className="about-intro">
                   Ik ben Caroline. Na mijn opleiding als kok en kelner aan
-                  Spermali in Brugge droomde ik ervan om ooit mijn eigen zaak te
+                  Spermalie in Brugge droomde ik ervan om ooit mijn eigen zaak te
                   openen. In 2019 werd die droom werkelijkheid met Mouline.
                 </p>
                 <p>

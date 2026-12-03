@@ -1,10 +1,49 @@
 /** Date-limited announcements plus configured holidays, vacation and bridge days. */
 export const closureDemoEnabled = false;
 
-export const closureConfig = {
+export type ClosureNotice = {
+  title: string;
+  message: string;
+  detail: string;
+  festive?: { from: string; through: string };
+};
+
+type TemporaryHours = {
+  date: string;
+  opens: string | null;
+  closes: string | null;
+  display: string;
+};
+
+type Announcement = {
+  start: string;
+  end: string;
+  hours?: TemporaryHours;
+  notice: ClosureNotice;
+};
+
+export const closureConfig: {
+  timeZone: string;
+  annualVacation: { start: string; end: string };
+  exceptionalClosures: { start: string; end: string; reason: string }[];
+  announcements: Announcement[];
+} = {
   timeZone: 'Europe/Brussels',
   annualVacation: { start: '07-19', end: '07-30' },
+  exceptionalClosures: [
+    { start: '2026-12-25', end: '2027-01-03', reason: 'Kerstvakantie' },
+  ],
   announcements: [
+    {
+      start: '2026-12-03',
+      end: '2027-01-03',
+      notice: {
+        title: 'Fijne feestdagen!',
+        message: 'En een gelukkig nieuwjaar,\nvan het hele Mouline-team.',
+        detail: 'Vanaf maandag 4 januari staan we weer voor je klaar.',
+        festive: { from: '25 december', through: '3 januari' },
+      },
+    },
     {
       start: '2026-11-12',
       end: '2026-11-13',
@@ -86,6 +125,9 @@ export function closureReasons(date: string): string[] {
       (holiday) => holiday.date === adjacentDate,
     );
   return [
+    ...closureConfig.exceptionalClosures
+      .filter(({ start, end }) => date >= start && date <= end)
+      .map(({ reason }) => reason),
     ...(monthDay >= annualVacation.start && monthDay <= annualVacation.end
       ? ['Jaarlijkse vakantie']
       : []),
@@ -107,12 +149,16 @@ export function brusselsDate(now: Date) {
   return `${get('year')}-${get('month')}-${get('day')}`;
 }
 
-export function getTemporaryOpeningHours(now: Date) {
+export function getTemporaryOpeningHours(now: Date): TemporaryHours | null {
   const date = brusselsDate(now);
-  return (
-    closureConfig.announcements.find(({ hours }) => hours.date === date)?.hours ??
-    null
-  );
+  const hours = closureConfig.announcements.find(
+    ({ hours }) => hours?.date === date,
+  )?.hours;
+  if (hours) return hours;
+  // An advance notice never closes the business before the actual holiday.
+  return closureReasons(date).length
+    ? { date, opens: null, closes: null, display: 'Gesloten' }
+    : null;
 }
 
 function formatDate(date: string) {
@@ -123,8 +169,6 @@ function formatDate(date: string) {
     year: 'numeric',
   }).format(new Date(`${date}T12:00:00Z`));
 }
-
-export type ClosureNotice = { title: string; message: string; detail: string };
 
 /** No demo data enters the production calendar, regular hours or structured data. */
 export function getClosureNotice(
