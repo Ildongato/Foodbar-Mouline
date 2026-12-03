@@ -107,9 +107,14 @@ for (const instant of [
   '2027-01-03T22:59:59Z',
 ]) {
   const notice = calendar.getClosureNotice(new Date(instant));
-  assert.equal(notice.title, 'Fijne feestdagen!', instant);
-  assert.equal(notice.message, 'En een gelukkig nieuwjaar,\nvan het hele Mouline-team.');
-  assert.deepEqual(notice.festive, { from: '25 december', through: '3 januari' });
+  assert.equal(notice.title, 'Gesloten van', instant);
+  assert.equal(notice.message, 'Fijne feestdagen!');
+  assert.equal(notice.detail, 'Het hele Mouline-team');
+  assert.deepEqual(notice.festive, {
+    from: '25/12',
+    through: '03/01',
+    reopens: { day: 'maandag', date: '4 januari' },
+  });
 }
 for (const instant of ['2027-01-03T23:00:00Z', '2027-01-04T08:00:00Z', '2027-12-03T10:00:00Z'])
   assert.equal(calendar.getClosureNotice(new Date(instant)), null, instant);

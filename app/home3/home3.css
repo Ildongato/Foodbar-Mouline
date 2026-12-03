@@ -1699,62 +1699,81 @@ textarea {
   background: var(--blush);
 }
 .closure-popup-festive {
-  padding-bottom: 28px;
+  padding: 48px 36px 30px;
   text-align: center;
 }
 .closure-popup-festive h2 {
-  font: 400 48px/1.08 var(--display);
+  font: 400 42px/1.14 var(--display);
   letter-spacing: -0.02em;
-}
-.closure-popup-festive > p {
-  margin-inline: auto;
-  white-space: pre-line;
-}
-.closure-festive-period {
-  margin-top: 26px;
-  padding: 22px 18px;
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--blush) 40%, var(--cream));
-  font: 400 15px/1.6 var(--body);
 }
 .closure-festive-dates {
   display: block;
   margin-top: 6px;
-  color: var(--burgundy);
-  font: 500 22px/1.4 var(--body);
-  letter-spacing: -0.02em;
+  font-size: 32px;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
 }
-.closure-festive-return {
-  max-width: 33ch;
-  margin: 16px auto 0;
+.closure-popup-festive > p.closure-festive-return {
+  max-width: 34ch;
+  margin: 24px auto 0;
+  font: 400 14px/1.6 var(--body);
+  text-wrap: balance;
+}
+.closure-festive-return strong {
+  color: var(--burgundy);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.closure-popup-festive > p.closure-festive-greeting {
+  margin: 28px auto 0;
   font: 400 14px/1.6 var(--body);
 }
+.closure-festive-greeting span {
+  display: block;
+}
+.closure-festive-greeting span:first-child {
+  color: var(--burgundy);
+  font-weight: 500;
+}
 .closure-continue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-height: 44px;
-  margin-top: var(--space-3);
-  padding-inline: 18px;
-  border-color: var(--burgundy);
+  margin-top: 24px;
+  padding: 8px 4px;
+  border: 1px solid transparent;
+  border-radius: 0;
   color: var(--burgundy);
   background: transparent;
-  font-size: 13px;
+  font: 500 13px/1.4 var(--body);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+  cursor: pointer;
 }
 .closure-continue:hover {
-  background: var(--blush);
+  text-decoration-thickness: 2px;
 }
 @media (max-width: 440px) {
   .closure-popup-festive {
     width: calc(100vw - 32px);
-    padding: 52px 24px 24px;
+    padding: 48px 24px 26px;
     border-radius: 16px;
   }
   .closure-popup-festive h2 {
-    font-size: 43px;
-  }
-  .closure-festive-period {
-    padding: 20px 12px;
+    font-size: 35px;
   }
   .closure-festive-dates {
-    font-size: 20px;
+    font-size: 28px;
+  }
+}
+@media (max-width: 350px) {
+  .closure-popup-festive h2 {
+    font-size: 32px;
+  }
+  .closure-festive-dates {
+    font-size: 26px;
   }
 }
 .closure-backdrop:is([data-starting-style], [data-ending-style]),

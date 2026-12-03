@@ -5,7 +5,11 @@ export type ClosureNotice = {
   title: string;
   message: string;
   detail: string;
-  festive?: { from: string; through: string };
+  festive?: {
+    from: string;
+    through: string;
+    reopens: { day: string; date: string };
+  };
 };
 
 type TemporaryHours = {
@@ -38,10 +42,14 @@ export const closureConfig: {
       start: '2026-12-03',
       end: '2027-01-03',
       notice: {
-        title: 'Fijne feestdagen!',
-        message: 'En een gelukkig nieuwjaar,\nvan het hele Mouline-team.',
-        detail: 'Vanaf maandag 4 januari staan we weer voor je klaar.',
-        festive: { from: '25 december', through: '3 januari' },
+        title: 'Gesloten van',
+        message: 'Fijne feestdagen!',
+        detail: 'Het hele Mouline-team',
+        festive: {
+          from: '25/12',
+          through: '03/01',
+          reopens: { day: 'maandag', date: '4 januari' },
+        },
       },
     },
     {

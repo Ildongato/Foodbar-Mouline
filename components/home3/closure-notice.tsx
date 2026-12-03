@@ -37,34 +37,43 @@ export default function ClosureAnnouncement() {
         <Dialog.Backdrop className="closure-backdrop" />
         <Dialog.Popup
           className={`closure-popup${notice.festive ? ' closure-popup-festive' : ''}`}
-          aria-describedby={notice.festive ? 'festive-description festive-period' : undefined}
+          aria-describedby={notice.festive ? 'festive-description festive-greeting' : undefined}
         >
           <Dialog.Close className="closure-close" aria-label="Melding sluiten">
             <X size={20} strokeWidth={1.5} aria-hidden="true" />
           </Dialog.Close>
-          <Dialog.Title>{notice.title}</Dialog.Title>
-          <Dialog.Description id={notice.festive ? 'festive-description' : undefined}>
-            {notice.message}
-          </Dialog.Description>
+          <Dialog.Title>
+            {notice.title}
+            {notice.festive && (
+              <>
+                {' '}
+                <span className="closure-festive-dates">
+                  {notice.festive.from} - {notice.festive.through}
+                </span>
+              </>
+            )}
+          </Dialog.Title>
           {notice.festive ? (
             <>
-              <div className="closure-festive-period" id="festive-period">
-                <p>
-                  We zijn gesloten van
-                  <strong className="closure-festive-dates">
-                    {notice.festive.from}
-                    <br />
-                    tot en met {notice.festive.through}.
-                  </strong>
-                </p>
-                <p className="closure-festive-return">{notice.detail}</p>
-              </div>
-              <Dialog.Close className="button closure-continue">
+              <Dialog.Description className="closure-festive-return" id="festive-description">
+                Vanaf {notice.festive.reopens.day}{' '}
+                <strong>{notice.festive.reopens.date}</strong>
+                <br />
+                staan we weer voor je klaar.
+              </Dialog.Description>
+              <p className="closure-festive-greeting" id="festive-greeting">
+                <span>{notice.message}</span>
+                <span>{notice.detail}</span>
+              </p>
+              <Dialog.Close className="closure-continue">
                 Verder naar de website
               </Dialog.Close>
             </>
           ) : (
-            <p className="closure-detail">{notice.detail}</p>
+            <>
+              <Dialog.Description>{notice.message}</Dialog.Description>
+              <p className="closure-detail">{notice.detail}</p>
+            </>
           )}
         </Dialog.Popup>
       </Dialog.Portal>
